@@ -1,0 +1,16 @@
+{% extends "students/base.html" %}
+
+{% block title %}Информация о студенте{% endblock %}
+
+{% block content %}
+<h1 class="mb-4">{{ student.first_name }} {{ student.last_name }}</h1>
+
+<ul class="list-group mb-3">
+  <li class="list-group-item"><strong>Возраст:</strong> {{ student.age }}</li>
+  <li class="list-group-item"><strong>Группа:</strong> {{ student.group }}</li>
+</ul>
+
+<a href="{% url 'student_list' %}" class="btn btn-secondary">Назад</a>
+<a href="{% url 'edit_student' student.id %}" class="btn btn-warning">Редактировать</a>
+<a href="{% url 'delete_student' student.id %}" class="btn btn-danger">Удалить</a>
+{% endblock %}
